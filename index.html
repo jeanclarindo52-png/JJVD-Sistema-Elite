@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JJVD - Soluções de Alto Valor</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --moonlight: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+            --accent: #00d4ff;
+            --purple: #bc13fe;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body { background: var(--moonlight); color: var(--text); overflow-x: hidden; }
+
+        /* --- TELA DE VENDAS (MOONLIGHT) --- */
+        #landing {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #020617 100%);
+        }
+
+        .logo-box { font-size: 3rem; font-weight: 900; letter-spacing: -2px; margin-bottom: 20px; color: var(--text); }
+
+        h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 15px; }
+        h1 span { color: var(--accent); text-shadow: 0 0 15px rgba(0, 212, 255, 0.5); }
+
+        .description { opacity: 0.7; max-width: 320px; margin-bottom: 40px; font-size: 0.9rem; }
+
+        .btn-glow {
+            background: linear-gradient(90deg, var(--accent), var(--purple));
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.4);
+            transition: 0.4s;
+            font-size: 1rem;
+        }
+
+        .btn-glow:hover { transform: scale(1.05); box-shadow: 0 0 50px rgba(0, 212, 255, 0.6); }
+
+        /* --- DASHBOARD (SISTEMA) --- */
+        #system { display: none; padding: 20px; max-width: 500px; margin: auto; animation: fadeIn 0.8s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .label { font-size: 0.7rem; opacity: 0.5; text-transform: uppercase; letter-spacing: 1px; }
+        .value { font-size: 2.5rem; font-weight: 800; color: #4ade80; margin: 10px 0; }
+
+        input {
+            width: 100%; padding: 15px; margin: 10px 0; border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2);
+            color: white; font-size: 1rem; outline: none;
+        }
+
+        .calc-btn {
+            width: 100%; padding: 15px; border-radius: 15px; border: none;
+            background: #4ade80; color: #020617; font-weight: 800; cursor: pointer;
+        }
+
+        footer { text-align: center; padding: 40px 0; font-size: 0.8rem; opacity: 0.5; }
+        .gold { color: #fbbf24; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <section id="landing">
+        <div class="logo-box">JJVD</div>
+        <h1>LUCRO <span>REAL.</span> <br>AO SEU COMANDO.</h1>
+        <p class="description">Dashboard de Business Intelligence para líderes que não aceitam menos que o EXTRAORDINÁRIO.</p>
+        
+        <button class="btn-glow" onclick="abrirSistema()">ACESSAR PLATAFORMA ELITE</button>
+        
+        <p style="margin-top: 30px; font-size: 0.7rem; opacity: 0.4;">Tecnologia exclusiva. Vagas limitadas.</p>
+    </section>
+
+    <section id="system">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h2 style="color: var(--accent)">SISTEMA DE GESTÃO PRO</h2>
+            <p style="font-size: 0.8rem; opacity: 0.6;">JJ Visionário Digital</p>
+        </div>
+
+        <div class="card">
+            <span class="label">Lucro Líquido Real</span>
+            <div id="lucro-display" class="value">R$ 0,00</div>
+        </div>
+
+        <div class="card">
+            <span class="label">Configurar Dados</span>
+            <input type="number" id="faturamento" placeholder="Faturamento Bruto">
+            <input type="number" id="gastos" placeholder="Gastos Totais">
+            <button class="calc-btn" onclick="atualizarDados()">CALCULAR MARGEM DE ELITE</button>
+        </div>
+
+        <div class="card">
+            <canvas id="meuGrafico"></canvas>
+        </div>
+
+        <footer>
+            Desenvolvido por <span class="gold">[jjvisionáriodigital]</span><br>
+            Soluções de Alto Valor
+        </footer>
+    </section>
+
+    <script>
+        function abrirSistema() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('system').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        const ctx = document.getElementById('meuGrafico').getContext('2d');
+        let chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Faturamento', 'Custos', 'Lucro'],
+                datasets: [{
+                    data: [0, 0, 0],
+                    backgroundColor: ['#00d4ff', '#f87171', '#4ade80'],
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { y: { display: false }, x: { ticks: { color: '#fff' } } }
+            }
+        });
+
+        function atualizarDados() {
+            const fat = parseFloat(document.getElementById('faturamento').value) || 0;
+            const gas = parseFloat(document.getElementById('gastos').value) || 0;
+            const luc = fat - gas;
+
+            document.getElementById('lucro-display').innerText = "R$ " + luc.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+            document.getElementById('lucro-display').style.color = luc >= 0 ? "#4ade80" : "#f87171";
+
+            chart.data.datasets[0].data = [fat, gas, luc];
+            chart.update();
+        }
+    </script>
+</body>
+</html>
